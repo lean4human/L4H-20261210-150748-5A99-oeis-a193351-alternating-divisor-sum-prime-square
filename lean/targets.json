@@ -24,6 +24,30 @@
           "value": "这一结论把交错约数和为素数的输入限制在平方数和两倍平方数两类。"
         }
       },
+      "review": {
+        "boundary_cases": "Three is excluded by the strict bound, as in the source. Four is included and its alternating divisor sum is three. The helper is total on natural numbers while the conjecture concerns inputs above three.",
+        "correspondence": {
+          "conclusion": "Each qualifying input has a natural square root or is twice the square of some natural number, expressed as a disjunction of two existential statements.",
+          "correspondence": "The universal binder, both hypotheses in order, the alternating sum definition, and both witness equations agree with the first COMMENTS conjecture and the fixed TrureTuring declaration.",
+          "definitions": "The name field identifies the alternating sum sequence. The comments specify every divisor in nonincreasing order starting with the input. The frozen target sorts the positive divisors in that order and takes their integer alternating sum.",
+          "hypotheses": "The input is a natural number strictly greater than three. Primality of the signed integer sum is equivalent to natural primality after conversion because negative values convert to zero and positive values retain their value.",
+          "reviewer": "site-review-ZbIaSX7GQCGg7b5tgvGBNI66EOK38rsofsMhbGJwgMo",
+          "scope": "The first COMMENTS conjecture is the complete target. The later paragraph about the limiting ratio of the counts of the two types is a separately registered question.",
+          "source_statement": "The first conjecture in the OEIS entry’s comments starts with the condition that the input is greater than three and states the square or twice-square implication."
+        },
+        "dependencies": "The target uses Mathlib for positive divisors, sorting, integer alternating sums and primality. The separate candidate solution cites the pinned TrureTuring theorem with the same proposition.",
+        "domains": "The input and both possible square-root witnesses are natural numbers. The divisor sum is computed over the integers, after coercion of the positive divisors.",
+        "evidence": {
+          "audit_sha256": "f95043ca536f45c8611c67c6fca35a3a8280bccd14cb79974154d91a2a2f84fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63ca400e26f1707d752a4a2600589a3a241a1bbc083b489ff24d0074b8cd1cd2"
+        },
+        "nonvacuity": "The OEIS data include four and eight. Their alternating divisor sums are respectively three and five, and they realize the two indicated forms.",
+        "preparer": "site-publication-26bc6174591445e815fae7ad122e58266c672487",
+        "reviewer": "site-review-ZbIaSX7GQCGg7b5tgvGBNI66EOK38rsofsMhbGJwgMo",
+        "source_sha256": "e6224a570e2b89fd365b2aed3e0a999ee7d2a532a75a8fbc73e891572e0064df",
+        "target_digest": "9d09ffccab46fae38327a514c11492ce5343a79575cffe74a3851c382047ed73"
+      },
       "source": {
         "authors": [
           "Michel Lagneau"
@@ -34,7 +58,7 @@
         "revision": "26bc6174591445e815fae7ad122e58266c672487",
         "sha256": "e6224a570e2b89fd365b2aed3e0a999ee7d2a532a75a8fbc73e891572e0064df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d09ffccab46fae38327a514c11492ce5343a79575cffe74a3851c382047ed73"
     }
   }
