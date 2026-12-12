@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, write its positive divisors as $d_1,\\ldots,d_m$ in decreasing order, with $d_1=k$ and $d_m=1$. Define $T(k)=\\sum_{i=1}^{m}(-1)^{i-1}d_i$.",
+      "id": "alternating-divisor-sum",
+      "lean_fragment": "def a193351AlternatingDivisorSum (n : ℕ) : ℤ :=\n  ((n.divisors.sort (· ≥ ·)).map fun d : ℕ ↦ (d : ℤ)).alternatingSum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $k>3$",
+      "id": "universal-domain",
+      "lean_fragment": "∀ n : ℕ, 3 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k$ is a natural number with $k>3$, and the integer $T(k)$ is a positive prime.",
+      "id": "prime-hypothesis",
+      "lean_fragment": "Nat.Prime (a193351AlternatingDivisorSum n).toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k$ is a square or twice a square. That is, $k=t^2$ for some natural number $t$, or $k=2t^2$ for some natural number $t$.",
+      "id": "square-or-twice-square",
+      "lean_fragment": "    (∃ t : ℕ, n = t ^ 2) ∨ (∃ t : ℕ, n = 2 * t ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26bc6174591445e815fae7ad122e58266c672487",
+  "reading": {
+    "en": {
+      "contribution": "The proposition says that every natural number greater than three with a prime alternating divisor sum is a square or twice a square. It gives a necessary condition for membership in the sequence above three.",
+      "credit": "The fixed problem dossier attributes the conjecture to Michel Lagneau, the author credited in the OEIS entry dated December twenty, two thousand twelve. Shreyansh Jaiswal reported finite verification through one hundred million in April two thousand twenty-five. TrureTuring proved the full implication in Lean.",
+      "motivation": "The conjecture asks how primality of the alternating sum of the positive divisors restricts the input. The divisors are taken from largest to smallest and the first summand is positive.",
+      "statement": "For each positive integer $k$, write its positive divisors as $d_1,\\ldots,d_m$ in decreasing order, with $d_1=k$ and $d_m=1$. Define $T(k)=\\sum_{i=1}^{m}(-1)^{i-1}d_i$.\n\nProve that for every natural number $k>3$, if $T(k)$ is prime, then $k$ is a square or twice a square. That is, $k=t^2$ for some natural number $t$, or $k=2t^2$ for some natural number $t$.",
+      "title": "Lagneau’s OEIS A193351 conjecture on prime alternating divisor sums"
+    },
+    "zh": {
+      "contribution": "命题断言，每个大于三且交错约数和为素数的自然数，都是平方数或两倍平方数。这给出了大于三的自然数属于该数列的必要条件。",
+      "credit": "固定题源档案将这项猜想归于米歇尔·拉尼奥。整数数列在线百科全书的条目署名为米歇尔·拉尼奥，条目日期为二〇一二年十二月二十日。施雷扬什·贾斯瓦尔在二〇二五年四月报告了截至一亿的有限验证。TrureTuring 团队用 Lean 证明了完整的蕴含。",
+      "motivation": "这一猜想询问，正约数的交错和为素数时，原数的取值会受到什么限制。正约数从大到小排列，首项取正号。",
+      "statement": "对每个正整数 $k$，将它的所有正约数按递减顺序记为 $d_1,\\ldots,d_m$，其中 $d_1=k$、$d_m=1$。定义 $T(k)=\\sum_{i=1}^{m}(-1)^{i-1}d_i$。\n\n证明对每个自然数 $k>3$，若 $T(k)$ 是素数，则 $k$ 是平方数或两倍平方数。也就是说，存在自然数 $t$ 使得 $k=t^2$，或存在自然数 $t$ 使得 $k=2t^2$。",
+      "title": "Lagneau 的 OEIS A193351 猜想：交错约数和为素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150748-5A99-oeis-a193351-alternating-divisor-sum-prime-square",
+  "review_scope": {
+    "boundary_cases": "Three is excluded by the strict bound, as in the source. Four is included and its alternating divisor sum is three. The helper is total on natural numbers while the conjecture concerns inputs above three.",
+    "correspondence": {
+      "conclusion": "Each qualifying input has a natural square root or is twice the square of some natural number, expressed as a disjunction of two existential statements.",
+      "correspondence": "The universal binder, both hypotheses in order, the alternating sum definition, and both witness equations agree with the first COMMENTS conjecture and the fixed TrureTuring declaration.",
+      "definitions": "The name field identifies the alternating sum sequence. The comments specify every divisor in nonincreasing order starting with the input. The frozen target sorts the positive divisors in that order and takes their integer alternating sum.",
+      "hypotheses": "The input is a natural number strictly greater than three. Primality of the signed integer sum is equivalent to natural primality after conversion because negative values convert to zero and positive values retain their value.",
+      "reviewer": "site-review-ZbIaSX7GQCGg7b5tgvGBNI66EOK38rsofsMhbGJwgMo",
+      "scope": "The first COMMENTS conjecture is the complete target. The later paragraph about the limiting ratio of the counts of the two types is a separately registered question.",
+      "source_statement": "The first conjecture in the OEIS entry’s comments starts with the condition that the input is greater than three and states the square or twice-square implication."
+    },
+    "dependencies": "The target uses Mathlib for positive divisors, sorting, integer alternating sums and primality. The separate candidate solution cites the pinned TrureTuring theorem with the same proposition.",
+    "domains": "The input and both possible square-root witnesses are natural numbers. The divisor sum is computed over the integers, after coercion of the positive divisors.",
+    "nonvacuity": "The OEIS data include four and eight. Their alternating divisor sums are respectively three and five, and they realize the two indicated forms.",
+    "preparer": "site-publication-26bc6174591445e815fae7ad122e58266c672487",
+    "reviewer": "site-review-ZbIaSX7GQCGg7b5tgvGBNI66EOK38rsofsMhbGJwgMo",
+    "source_sha256": "e6224a570e2b89fd365b2aed3e0a999ee7d2a532a75a8fbc73e891572e0064df",
+    "target_digest": "9d09ffccab46fae38327a514c11492ce5343a79575cffe74a3851c382047ed73"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Lagneau"
+    ],
+    "locator": "OEIS A193351, COMMENTS (%C), paragraph beginning “For k > 3”. NAME (%N) identifies the alternating divisor sum as A071324.",
+    "path": "README.md",
+    "prior_credit": "Michel Lagneau posed the conjecture in OEIS A193351. Shreyansh Jaiswal reported computational verification through 10^8 in April 2025. The TrureTuring team gives a full Lean proof in D5.S3.Arith.LagneauAlternatingDivisorSumPrimeSquare.lagneau_a193351 at revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "26bc6174591445e815fae7ad122e58266c672487",
+    "sha256": "e6224a570e2b89fd365b2aed3e0a999ee7d2a532a75a8fbc73e891572e0064df"
+  },
+  "source_digest": "e6224a570e2b89fd365b2aed3e0a999ee7d2a532a75a8fbc73e891572e0064df",
+  "sources": {
+    "README.md": {
+      "sha256": "e6224a570e2b89fd365b2aed3e0a999ee7d2a532a75a8fbc73e891572e0064df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The alternating sum of the positive divisors of n in decreasing order. -/\ndef a193351AlternatingDivisorSum (n : ℕ) : ℤ :=\n  ((n.divisors.sort (· ≥ ·)).map fun d : ℕ ↦ (d : ℤ)).alternatingSum\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 < n → Nat.Prime (a193351AlternatingDivisorSum n).toNat →\n    (∃ t : ℕ, n = t ^ 2) ∨ (∃ t : ℕ, n = 2 * t ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "9d09ffccab46fae38327a514c11492ce5343a79575cffe74a3851c382047ed73"
+  },
+  "target_id": "proposition"
+}

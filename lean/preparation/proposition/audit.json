@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For input one the two specified endpoints are the same single divisor. The target only uses the helper at inputs above three.",
+      "clause": "alternating-divisor-sum",
+      "conclusion": "The value of the helper is the integer used for the primality premise of the original implication.",
+      "definitions": "The divisor finset is sorted from largest to smallest, mapped into the integers and summed with alternating signs beginning with a plus sign.",
+      "dependencies": "Mathlib supplies the positive-divisor finset, its order-dependent sort and the integer list alternating sum.",
+      "hypotheses": "Every input admitted by the strict threshold is positive, so its largest divisor is the input and its least is one.",
+      "nonvacuity": "For input four the divisor list is four, two, one, and the alternating sum is three, matching the first eligible square in the entry.",
+      "quantifiers": "For each positive input, the definition includes every positive divisor exactly once.",
+      "scope_and_credit": "The OEIS name identifies the sum sequence and the first COMMENTS passage specifies divisor order. The upstream definition at the pinned revision has the same body.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded input three has prime alternating divisor sum two and fails both proposed forms. Four lies within the quantified range.",
+      "clause": "universal-domain",
+      "conclusion": "Every natural input meeting both premises must satisfy the stated disjunction of witness equations.",
+      "definitions": "The source input and the target natural number denote the same argument of the alternating divisor sum.",
+      "dependencies": "The domain and strict inequality are expressed directly using the natural numbers and order from Mathlib.",
+      "hypotheses": "The comparison requires the input to be strictly greater than three, so the universal claim starts at four.",
+      "nonvacuity": "The OEIS data contain four, whose alternating divisor sum is the positive prime three.",
+      "quantifiers": "The assertion quantifies over each natural number, with the strict threshold as its first premise.",
+      "scope_and_credit": "This threshold occurs in the first explicit conjecture attributed to Lagneau in the pinned problem dossier. The fixed declaration has the same threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are excluded by natural primality, and negative sums converted to zero also fail the premise.",
+      "clause": "prime-hypothesis",
+      "conclusion": "After the strict bound and the prime premise, the implication yields the square or twice-square disjunction.",
+      "definitions": "The helper returns a signed integer. Its natural conversion preserves positive values and sends negative values to zero. Zero fails the primality predicate.",
+      "dependencies": "Mathlib supplies integer-to-natural conversion and natural primality. The fixed declaration uses these same operations.",
+      "hypotheses": "The assumption is that the integer alternating divisor sum is a positive prime. Natural primality of the converted value enforces this exact condition.",
+      "nonvacuity": "Four and eight give the prime sums three and five, so the prime premise selects actual inputs.",
+      "quantifiers": "Primality is required for the sum associated with each input within the quantified range.",
+      "scope_and_credit": "The assumption follows the first conjecture in the OEIS comments. Jaiswal’s later finite verification is credited separately from the general Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input is greater than three, so a zero or unit witness cannot realize either equation within the eligible range.",
+      "clause": "square-or-twice-square",
+      "conclusion": "The source forces membership in the two forms. The frozen target makes both equations explicit in the forward implication.",
+      "definitions": "A square is the second power of a natural witness. A twice-square is twice the second power of a natural witness.",
+      "dependencies": "The claim uses standard natural powers and multiplication. The pinned TrureTuring theorem gives the two existential equations verbatim.",
+      "hypotheses": "Both alternatives refer to the same universally quantified input, with the bound and prime hypothesis in force.",
+      "nonvacuity": "The sample input four realizes the square case and eight realizes the twice-square case. Both have positive prime alternating divisor sums.",
+      "quantifiers": "Under the two premises, the target offers two existential statements with natural witnesses, joined by a disjunction.",
+      "scope_and_credit": "The two forms are the full conclusion of the first OEIS conjecture. The limiting ratio between their counts is recorded in a separate passage and question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63ca400e26f1707d752a4a2600589a3a241a1bbc083b489ff24d0074b8cd1cd2",
+  "repository": "lean4human/L4H-20261210-150748-5A99-oeis-a193351-alternating-divisor-sum-prime-square",
+  "reviewer_operation": "site-review-ZbIaSX7GQCGg7b5tgvGBNI66EOK38rsofsMhbGJwgMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The name and comments of OEIS A193351 identify the sequence by primality of the alternating sum of all positive divisors in decreasing order, and the first explicit conjecture states the full implication for natural numbers greater than three. The frozen manuscript specifies the order, endpoints and initial sign in its definition, then preserves the threshold, prime hypothesis and disjunction. The target uses the identical divisor-sum definition and theorem type as the fixed TrureTuring declaration after unfolding the named definitions. The later limiting-ratio conjecture has its own original paragraph and permanent problem number.",
+  "source_digest": "e6224a570e2b89fd365b2aed3e0a999ee7d2a532a75a8fbc73e891572e0064df",
+  "target_id": "proposition"
+}
